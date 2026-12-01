@@ -292,3 +292,87 @@ for($i = 0; $i < count($merge_array); $i++) {
 * **Step 7:** If the code does not have any syntax errors, Output is displayed in the browser.
 
 **Result:** Two arrays have been merged in to single array and the merged array has been sorted in descending order successfully.
+
+====================================================PROGRAM 6 ===============================================================
+### Lab Program 6: File Handling Operations in PHP
+
+**Problem Statement:** Write a PHP script that reads data from one file and write into another file.
+
+**Aim:** To create two files and write the contents in file, read and display the contents of the file. Copy the contents from file1 to another file2 and display the contents of file 2.
+
+**Procedure:**
+* **Step 1:** The XAMPP server is used to test PHP pages. It works as local server. It contains a MySQL database to manage or save data on a local server.
+* **Step 2:** Open Notepad and write the source code for performing String handling functions.
+
+**Source Code:**
+<html>
+<head>
+<title>Reads data from one file and write into another file in PHP</title>
+</head>
+<body>
+<?php
+// Define the file name
+$filename = "my_file.txt";
+
+// 1. Writing to a file
+// Open the file in write mode ("w"). If the file doesn't exist, it will be created.
+// If it exists, its content will be overwritten
+$file_handle_write = fopen($filename, "w");
+
+// Check if the file was opened successfully for writing
+if ($file_handle_write) {
+    $content_to_write = "Hello, this is a test line.\n";
+    $content_to_write .= "This is the second line.";
+    // Write the content to the file
+    fwrite($file_handle_write, $content_to_write);
+    // Close the file handle
+    fclose($file_handle_write);
+    echo "Content successfully written to '$filename'.\n";
+} else {
+    echo "Error: Unable to open '$filename' for writing.\n";
+}
+
+// 2. Reading from a file
+// Open the file in read mode ("r")
+$file_handle_read = fopen($filename, "r");
+
+// Check if the file was opened successfully for reading
+if ($file_handle_read) {
+    // Read the entire content of the file
+    $read_content = fread($file_handle_read, filesize($filename));
+    // Close the file handle
+    fclose($file_handle_read);
+    echo "\nContent read from '$filename':\n";
+    echo $read_content;
+} else {
+    echo "Error: Unable to open '$filename' for reading.\n";
+}
+
+// filename to open
+$fname = "my_file.txt";
+// to open file for reading
+$fptr = fopen($fname, "r");
+// to read content of the file
+$content = fread($fptr, filesize($fname));
+
+// to open for writing
+$fptw = fopen("file2.txt", "w");
+// to write content into another file
+fwrite($fptw, $content);
+echo "<strong>The content copied in file2 is:</strong> <br>" . $content;
+
+// close files
+fclose($fptr);
+fclose($fptw);
+?>
+</body>
+</html>
+
+**Execution Steps:**
+* **Step 3:** Save the file with ".php" in htdocs folder found in the path `c:\xampp\htdocs`.
+* **Step 4:** Open the XAMPP control panel and ensure that Apache and MySQL services are changed to running state.
+* **Step 5:** Once the services are in running state, Open any browser and type the url: `http://localhost/filehandling.php` and hit Enter.
+* **Step 7:** If the code does not have any syntax errors, Output is displayed in the browser.
+
+**Result:** Two files have been created and the contents are copied from one file to another file and the results are displayed successfully.
+
