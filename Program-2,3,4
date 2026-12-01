@@ -234,9 +234,8 @@ if (strpos($string, $searchString) !== false) {
 * **Step 7:** If the code does not have any syntax errors, Output is displayed in the browser.
 
 **Result:** String handling functions are successfully executed and the output is displayed in PHP.
-```[cite: 15, 16]
 
-```markdown
+==========================PROGRAM 5 =========================-=====================================================================================
 ### Lab Program 5: Merging and Sorting Arrays in PHP
 
 **Problem Statement:** Write a PHP script to merge two arrays and sort them as numbers, in descending order.
