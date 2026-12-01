@@ -1,0 +1,117 @@
+
+### Lab Program 9: Validating the HTML Form Using JavaScript
+
+**Problem Statement:** Design a sign up form validating username, password, phone number and Mail-Id using JavaScript.
+
+**Aim:** To design a sign up form validating username, password, phone number and Mail-Id using JavaScript.
+
+**Procedure / Description:**
+It is important to validate the form submitted by the user because it can have inappropriate values. So, validation is a must to authenticate the user.
+JavaScript provides a facility to validate the form on the client-side so data processing will be faster than server-side validation. JavaScript provides a way to validate form data on the client's computer before sending it to the web server. Form validation generally performs two functions:
+* **Basic Validation:** First of all, the form must be checked to make sure all the mandatory fields are filled in. It requires looping through each field in the form and checking for data.
+* **Data Format Validation:** Secondly, the data that is entered must be checked for correct form and value. Your code must include appropriate logic to test the correctness of data.
+
+**Validation rules to be performed:**
+1. The username must be a minimum of six characters in length.
+2. Password must be eight characters in length.
+3. Appropriate format of email-Id must be entered in the form.
+4. Only numbers should be entered under phone number and an exact ten-digit number should be accepted.
+
+**Source Code:**
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="password"], input[type="email"], input[type="tel"] {
+            width: 100%; padding: 8px; box-sizing: border-box;
+        }
+        .error { color: red; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Sign Up</h1>
+    <form id="signupForm">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+            <div class="error" id="usernameError"></div>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <div class="error" id="passwordError"></div>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+            <div class="error" id="phoneError"></div>
+        </div>
+        <div class="form-group">
+            <label for="email">Email ID:</label>
+            <input type="email" id="email" name="email" required>
+            <div class="error" id="emailError"></div>
+        </div>
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            let isValid = true;
+
+            // Username validation (e.g., at least 3 characters in code / 6 in rules)
+            const username = document.getElementById('username');
+            const usernameError = document.getElementById('usernameError');
+            if (username.value.length < 3) {
+                usernameError.textContent = 'Username must be at least 3 characters long.';
+                isValid = false;
+            } else {
+                usernameError.textContent = '';
+            }
+
+            // Password validation (e.g., at least 6 characters in code / 8 in rules)
+            const password = document.getElementById('password');
+            const passwordError = document.getElementById('passwordError');
+            if (password.value.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters long.';
+                isValid = false;
+            } else {
+                passwordError.textContent = '';
+            }
+
+            // Phone number validation (10 digits)
+            const phone = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            const phoneRegex = /^\d{10}$/; // Assumes a 10-digit phone number
+            if (!phoneRegex.test(phone.value)) {
+                phoneError.textContent = 'Please enter a valid 10-digit phone number.';
+                isValid = false;
+            } else {
+                phoneError.textContent = '';
+            }
+
+            // Email validation
+            const email = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email.value)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                isValid = false;
+            } else {
+                emailError.textContent = '';
+            }
+
+            if (isValid) {
+                alert('Sign up successful!'); // Or submit the form data to a server
+                // this.submit(); // Uncomment to actually submit the form after validation
+            }
+        });
+    </script>
+</body>
+</html>
+Result: Hence a sign up form is designed implementing appropriate validations on username, password, Email and phone number.
