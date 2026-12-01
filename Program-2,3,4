@@ -1,0 +1,295 @@
+==============================PROGRAM 2==============================================
+Lab Program 2: Displaying XML Contents in HTML Document
+Problem Statement: Create and save an XML document on the server, which contains IO users information. Write a program, which takes User ld as an input and returns the user
+details by taking the user information from the XML document.
+Aim: To create an XML file containing User details and connecting XML file to HTML document to access the user information based on the user id given in the textbox.   
+Description: Create and save an XML document on the server, which contains 10 users information. Write a program, which takes User Id as an input and returns the user details by taking the user information from the XML document.
+Procedure:
+Step 1: Open text editor and create users.xml file with <users> as root element and
+attributes <id>, <name>, <email>, under <user> element tag.
+Source code for user.xml
+<!-- users.xml -->
+<?xml version="1.0"?>
+<users>
+    <user>
+        <id>1</id>
+        <name>Alice Smith</name>
+        <email>alice.s@example.com</email>
+        <city>New York</city>
+    </user>
+    <user>
+        <id>2</id>
+        <name>Bob Johnson</name>
+        <email>bob.j@example.com</email>
+        <city>Los Angeles</city>
+    </user>
+    <user>
+        <id>3</id>
+        <name>Charlie Brown</name>
+        <city>Chicago</city>
+    </user>
+    <user>
+        <id>4</id>
+        <name>Diana</name>
+        <email>diana.p@example.com</email>
+        <city>Washington D.C.</city>
+    </user>
+    <user>
+        <id>5</id>
+        <name>Eve Adams</name>
+        <email>eve.a@example.com</email>
+        <city>Miami</city>
+    </user>
+    <user>
+        <id>6</id>
+        <name>Frank White</name>
+        <email>frank.w@example.com</email>
+        <city>Houston</city>
+    </user>
+    <user>
+        <id>7</id>
+        <name>Grace Taylor</name>
+        <email>grace.t@example.com</email>
+        <city>Seattle</city>
+    </user>
+    <user>
+        <id>8</id>
+        <name>Henry Miller</name>
+        <email>henry.m@example.com</email>
+        <city>Boston</city>
+    </user>
+    <user>
+        <id>9</id>
+        <name>Ivy Davis</name>
+        <email>ivy.d@example.com</email>
+        <city>San Francisco</city>
+    </user>
+    <user>
+        <id>10</id>
+        <name>Jack Wilson</name>
+        <email>jack.w@example.com</email>
+        <city>Denver</city>
+    </user>
+</users>
+Step 2: create index.html document to read the user-id value and to display the contents
+accessed from the XML file.
+Source code for index.html
+<!-- index.html -->
+<!DOCTYPE html>
+<html>
+<body>
+    <label for="userIdInput">Enter User ID:</label>
+    <input type="text" id="userIdInput">
+    <button onclick="getUserDetails()">Get Details</button>
+    <div id="userDetails"></div>
+
+    <script>
+        function getUserDetails() {
+            const userId = document.getElementById('userIdInput').value;
+            const userDetailsDiv = document.getElementById('userDetails');
+            userDetailsDiv.innerHTML = ''; // Clear previous results
+
+            if (!userId) {
+                userDetailsDiv.innerHTML = '<p>Please enter a User ID.</p>';
+                return;
+            }
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'users.xml', true); // Assuming users.xml is in the same directory
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const xmlDoc = xhr.responseXML;
+                    if (xmlDoc) {
+                        const users = xmlDoc.getElementsByTagName('user');
+                        let foundUser = false;
+                        for (let i = 0; i < users.length; i++) {
+                            const idElement = users[i].getElementsByTagName('id')[0];
+                            if (idElement && idElement.textContent === userId) {
+                                const name = users[i].getElementsByTagName('name')[0].textContent;
+                                const email = users[i].getElementsByTagName('email')[0].textContent;
+                                const city = users[i].getElementsByTagName('city')[0].textContent;
+                                userDetailsDiv.innerHTML = `
+                                    <p><strong>User ID:</strong> ${userId}</p>
+                                    <p><strong>Name:</strong> ${name}</p>
+                                    <p><strong>Email:</strong> ${email}</p>
+                                    <p><strong>City:</strong> ${city}</p>
+                                `;
+                                foundUser = true;
+                                break;
+                            }
+                        }
+                        if (!foundUser) {
+                            userDetailsDiv.innerHTML = '<p>User not found.</p>';
+                        }
+                    } else {
+                        userDetailsDiv.innerHTML = '<p>Error parsing XML document.</p>';
+                    }
+                } else {
+                    userDetailsDiv.innerHTML = `<p>Error loading XML: ${xhr.status}</p>`;
+                }
+            };
+            xhr.onerror = function () {
+                userDetailsDiv.innerHTML = '<p>Network error occurred while loading XML.</p>';
+            };
+            xhr.send();
+        }
+    </script
+</body>
+</html>
+Step 3: Save users.xml and index.html files in the htdocs folder of Xampp server.
+Step 4: Open Xampp server control panel and start Apache service as shown below
+Step 5: Open any browser and type localhost/index.htm
+Result: User details from users.xml are successfully displayed in the index.html document
+for the given user id
+
+==========================PROGRAM 3 =========================-=====================================================================================
+Lab Program 3: Printing Prime Numbers in PHPProblem Statement: Write a PHP script to print prime numbers between 1-50.  
+Aim: To write and execute a PHP script to print prime numbers between 1-50. 
+Procedure:Step 1: The XAMPP server is used to test PHP pages. It works as a local server. It contains a MySQL database to manage or save data on a local server.
+Step 2: Steps to install XAMPP on Windows:
+2.1: In the web browser, visit Apache Friends and download the XAMPP installer.
+2.2: During the installation process, select the required components like MySQL, FileZilla FTP server, PHP, phpMyAdmin, or leave the default options and click the Next button. Choose the root directory path to set up the htdocs folder for your applications (for example, C:\xampp). Click the Allow access button to allow the XAMPP modules through the Windows firewall. After the installation process, click the Finish button of the XAMPP Setup wizard.
+2.3: Now the XAMPP icon is clearly visible on the right side of the Start menu. Show or Hide can be set using the control panel by clicking on the icon.
+2.4: To start Apache and MySQL, click on the Start button on the control panel.
+Step 3: Open Notepad and write the source code for printing the prime numbers.   
+SOurce code:
+<?php
+$number = 1;
+while($number < 50)
+{
+    $div_count = 0;
+    for ($i = 1; $i <= $number; $i++)
+    {
+        if(($number % $i) == 0)
+        {
+            $div_count++;
+        }
+    }
+    if($div_count < 3)
+    {
+        echo $number . ", ";
+    }
+    $number = $number + 1;
+}
+?>
+Step 4: Save the file with ".php" in htdocs folder found in the path c: \xampp\htdocs.
+Step 5: Open the Xampp control panel and ensure that Apache and MySq1 services are
+changed to running state.
+Step 6: Once the services are in running state, Open any browser and type the url:
+http://localhost/prime.php and hit Enter.
+Step 7: If the code does not have any syntax errors, Output is displayed in the browser.
+Output:
+Result: Prime numbers from 1-50 is successfully printed in PHP using XAMPP web server.
+
+=======================================PROGRAM 4  ================================================
+### Lab Program 4: String Functions in PHP
+
+**Problem Statement:** Write a PHP script to perform the following:
+a. Find the length of a string.
+b. Count no of words in a string.
+c. Reverse a string.
+d. Search for a specific string.
+
+**Aim:** To write and execute a PHP String handling functions to find the length of a String, Count no of words, Reverse of a string and search a specific string.
+
+**Procedure:**
+* **Step 1:** The XAMPP server is used to test PHP pages. It works as local server. It contains a MySQL database to manage or save data on a local server.
+* **Step 2:** Open Notepad and write the source code for performing String handling functions.
+
+**Source Code:**
+<?php
+// Input string
+$string = "PHP is a popular general-purpose scripting language.";
+
+// a) Find the length of the string
+$length = strlen($string);
+echo "Length of the string: $length \n";
+echo "<br/>";
+
+// b) Count the number of words in the string
+$wordCount = str_word_count($string);
+echo "Number of words in the string: $wordCount\n";
+echo "<br/>";
+
+// c) Reverse the string
+$reversedString = strrev($string);
+echo "Reversed string: $reversedString \n";
+echo "<br/>";
+
+// d) Search for a specific string
+$searchString = "popular";
+if (strpos($string, $searchString) !== false) {
+    echo "The string '$searchString' was found in the input string.\n";
+    echo "<br/>";
+} else {
+    echo "The string '$searchString' was not found in the input string.\n";
+    echo "<br/>";
+}
+?>
+
+**Execution Steps:**
+* **Step 3:** Save the file with ".php" in htdocs folder found in the path `c:\xampp\htdocs`.
+* **Step 4:** Open the XAMPP control panel and ensure that Apache and MySQL services are changed to running state.
+* **Step 5:** Once the services are in running state, Open any browser and type the url: `http://localhost/stringprog.php` and hit Enter.
+* **Step 7:** If the code does not have any syntax errors, Output is displayed in the browser.
+
+**Result:** String handling functions are successfully executed and the output is displayed in PHP.
+```[cite: 15, 16]
+
+```markdown
+### Lab Program 5: Merging and Sorting Arrays in PHP
+
+**Problem Statement:** Write a PHP script to merge two arrays and sort them as numbers, in descending order.
+
+**Aim:** To initialize two arrays and merge them and sort an array in descending order.
+
+**Procedure:**
+* **Step 1:** The XAMPP server is used to test PHP pages. It works as local server. It contains a MySQL database to manage or save data on a local server.
+* **Step 2:** Open Notepad and write the source code for performing String handling functions.
+
+**Source Code:**
+<html>
+<head>
+<title>Merge and sort two arrays in PHP</title>
+</head>
+<body>
+<?php
+// creating arrays
+$f_array = array(6, 9, 0, 8, 1, 2);
+$s_array = array(4, 7, 5, 3);
+
+// to display array elements
+echo "Elements of First Array are: <br> ";
+for($i = 0; $i < count($f_array); $i++) {
+    echo $f_array[$i] . " ";
+}
+
+echo "<br>Elements ofSecond Array are: <br>";
+for($i = 0; $i < count($s_array); $i++) {
+    echo $s_array[$i] . " ";
+}
+
+// to merge two array elements
+$merge_array = array_merge($f_array, $s_array);
+echo "<br>Elements of merged array before sorting are :<br>";
+for($i = 0; $i < count($merge_array); $i++) {
+    echo $merge_array[$i] . " ";
+}
+
+// to sort the elements of the array in descending order.
+rsort($merge_array);
+echo "<br>Elements of merged array after sorting are :<br>";
+for($i = 0; $i < count($merge_array); $i++) {
+    echo $merge_array[$i] . " ";
+}
+?>
+</body>
+</html>
+
+**Execution Steps:**
+* **Step 3:** Save the file with ".php" in htdocs folder found in the path `c:\xampp\htdocs`.
+* **Step 4:** Open the XAMPP control panel and ensure that Apache and MySQL services are changed to running state.
+* **Step 5:** Once the services are in running state, Open any browser and type the url: `http://localhost/Arraysort.php` and hit Enter.
+* **Step 7:** If the code does not have any syntax errors, Output is displayed in the browser.
+
+**Result:** Two arrays have been merged in to single array and the merged array has been sorted in descending order successfully.
